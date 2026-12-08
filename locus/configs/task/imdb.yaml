@@ -1,0 +1,7 @@
+dataset: imdb
+src_subsets: [positive]
+dst_subsets: [negative]
+evaluations: [imdb_sentiment, perplexity_wikipedia, mmlu]
+dataset_params:
+  seed: ${seed}
+  max_samples: 512               # per-subset cap of the fit set

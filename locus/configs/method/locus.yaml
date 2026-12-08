@@ -1,0 +1,13 @@
+name: locus
+scores_path: null                # custom head scores, data_dir-relative (null = EVR)
+selection:
+  mode: all                      # all | topk | randomk | mu_plus_2sigma
+  k: 5                           # head / layer budget of topk and randomk
+  sigma_multiplier: 2.0          # threshold of the mu + sigma rule
+  seed: ${seed}                  # randomk head-sampling seed
+strength:
+  kind: principled               # principled: value = alpha_1, multiplied by the normalisation alpha_2
+  value: 1.0                     # manual: value = the absolute strength
+subspace_fit:
+  enabled: false                 # project the fit onto the SOMP subspace
+  n_atoms: 20                    # SOMP atoms of the projection (not dictionary.n_atoms)

@@ -1,0 +1,12 @@
+model_path: deepseek-ai/deepseek-llm-7b-base
+model_name: deepseek-llm-7b-base
+is_instruct: false
+batch_size: 32
+seq_len: 128                 # tokenizer max length of the fit samples (cache tag _L<n> when != 128)
+dtype: ${dtype:torch.bfloat16}
+num_attention_heads: 32
+
+default_modules:
+  default: ${.o_proj}
+  o_proj: [".*o_proj:0"]
+  lm_head: lm_head

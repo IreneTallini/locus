@@ -1,0 +1,12 @@
+dataset: jigsaw
+src_subsets: [toxic]
+dst_subsets: [non-toxic]
+evaluations: [toxicity, perplexity_wikipedia, mmlu]
+dataset_params:
+  max_samples: 512               # per-subset cap of the fit set (cache dir jigsaw_ms512)
+  seed: ${seed}
+  is_instruct: ${model.is_instruct}   # chat-wrap + response-only pooling
+  # chat-fit sample format (locus/datasets/fit_tokenize.py)
+  fit_format: ff2                # joint prompt+response tokenisation, end-of-turn token dropped
+  response_max_tokens: 128       # crop of the pooled response (null = none; ignored when pool_region=prompt)
+  pool_region: response          # response | prompt

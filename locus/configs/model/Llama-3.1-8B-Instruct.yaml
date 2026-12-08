@@ -1,0 +1,11 @@
+model_path: meta-llama/Llama-3.1-8B-Instruct
+model_name: Llama-3.1-8B-Instruct
+batch_size: 32
+seq_len: 128                 # tokenizer max length of the fit samples (cache tag _L<n> when != 128)
+dtype: ${dtype:torch.bfloat16}
+num_attention_heads: 32
+is_instruct: true
+default_modules:
+  o_proj: [".*o_proj:0"]
+  default: ${.o_proj}
+  lm_head: lm_head

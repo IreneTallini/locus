@@ -1,0 +1,12 @@
+locus-outputs/
+locus-data/
+locus-data
+results/
+slurm_logs/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/

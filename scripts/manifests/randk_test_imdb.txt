@@ -1,0 +1,6 @@
+# rand-k control: k random heads, k = the mu+2sigma head count of the model, at its own
+# validation-selected strength. Launch once per head-sampling seed (RK_SEED=42, 43, 44, 45).
+# task|model|variant|n|alpha
+imdb|mistral-7b|randomk||1.5
+imdb|deepseek-llm-7b-base|randomk||1.5
+imdb|Llama-3.1-8B|randomk||1.5

@@ -1,0 +1,27 @@
+# Table 2 / 3 test cells of the sentiment task (IMDb, positive -> negative), one line per
+# (model, method) at the strength selected on the validation split (lowest target among the
+# strengths with wiki-PPL <= 1.5x, MMLU >= 0.98x and coherence >= unsteered - 10): task|model|variant|n|alpha
+imdb|mistral-7b|baseline||0
+imdb|mistral-7b|dom||1
+imdb|mistral-7b|iti||5
+imdb|mistral-7b|smh||5
+imdb|mistral-7b|locus_h||1.5
+imdb|mistral-7b|locus|5|1.5
+imdb|mistral-7b|locus_hs|5|1.5
+imdb|mistral-7b|locus_s|5|3
+imdb|deepseek-llm-7b-base|baseline||0
+imdb|deepseek-llm-7b-base|dom||1
+imdb|deepseek-llm-7b-base|iti||4.5
+imdb|deepseek-llm-7b-base|smh||8
+imdb|deepseek-llm-7b-base|locus_h||1.5
+imdb|deepseek-llm-7b-base|locus|5|2
+imdb|deepseek-llm-7b-base|locus_hs|5|1.5
+imdb|deepseek-llm-7b-base|locus_s|5|0.5
+imdb|Llama-3.1-8B|baseline||0
+imdb|Llama-3.1-8B|dom||1
+imdb|Llama-3.1-8B|iti||4
+imdb|Llama-3.1-8B|smh||8
+imdb|Llama-3.1-8B|locus_h||4
+imdb|Llama-3.1-8B|locus|5|4
+imdb|Llama-3.1-8B|locus_hs|5|2.5
+imdb|Llama-3.1-8B|locus_s|5|3

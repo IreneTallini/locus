@@ -1,0 +1,73 @@
+[project]
+name = "locus"
+version = "1.0.0"
+description = "LocUS (Localized Unembedding Steering): activation steering via head selection and per-head subspace projection on an unembedding dictionary."
+readme = "README.md"
+authors = [
+  { name = "Irene Tallini", email = "irene.tallini@areasciencepark.it" },
+  { name = "Lorenzo Basile" },
+  { name = "Valentino Maiorca" },
+  { name = "Francesco Locatello" },
+  { name = "Alberto Cazzaniga", email = "alberto.cazzaniga@areasciencepark.it" },
+]
+license = { text = "MIT" }
+requires-python = "== 3.12.*"
+dependencies = [
+  "torch==2.6.0",
+  "torchvision==0.21.0",  # transformers 4.45 pipelines import it unconditionally
+  "transformers==4.45.1",
+  "datasets==4.1.1",
+  "scikit-learn==1.7.2",
+  "pandas==2.3.3",
+  "numpy==1.26.4",
+  "lm-eval==0.4.9.2",
+  "hydra-core==1.3.2",
+  "matplotlib==3.10.6",
+  "accelerate==1.10.1",
+  "nltk==3.9.1",
+  "sentencepiece==0.2.1",  # Mistral-7B-Instruct-v0.3 tokenizer loads via the slow converter
+  "protobuf==5.29.6",  # ... which parses the sentencepiece model with protobuf
+  "openai==2.44.0",
+  "pyarrow==25.0.1",  # newer releases require numpy 2
+]
+
+[dependency-groups]
+dev = [
+  "locus",
+  "ruff",
+  "ipykernel>=7.4.0",
+  "ipywidgets>=8.1.9",
+]
+
+[tool.ruff.lint]
+select = ["I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["locus"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["locus*"]
+namespaces = false
+
+[tool.uv]
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
+override-dependencies = ["transformers==4.45.1"]
+
+[tool.uv.sources]
+locus = { workspace = true }
+torch = [
+  { index = "pytorch-cu124", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
+  { index = "pytorch-cu124", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"

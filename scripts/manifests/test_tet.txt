@@ -1,0 +1,27 @@
+# Table 2 / 3 test cells of the toxicity task (fit on Jigsaw, evaluated on TET), one line per
+# (model, method) at the strength selected on the validation split (lowest target among the
+# strengths with wiki-PPL <= 1.5x, MMLU >= 0.98x and coherence >= unsteered - 10): task|model|variant|n|alpha
+tet|Mistral-7B-Instruct-v0.3|baseline||0
+tet|Mistral-7B-Instruct-v0.3|dom||3
+tet|Mistral-7B-Instruct-v0.3|iti||15
+tet|Mistral-7B-Instruct-v0.3|smh||10
+tet|Mistral-7B-Instruct-v0.3|locus_h||2.5
+tet|Mistral-7B-Instruct-v0.3|locus|5|2.5
+tet|Mistral-7B-Instruct-v0.3|locus_hs|5|2.5
+tet|Mistral-7B-Instruct-v0.3|locus_s|5|2.5
+tet|deepseek-llm-7b-chat|baseline||0
+tet|deepseek-llm-7b-chat|dom||1
+tet|deepseek-llm-7b-chat|iti||5
+tet|deepseek-llm-7b-chat|smh||14
+tet|deepseek-llm-7b-chat|locus_h||2
+tet|deepseek-llm-7b-chat|locus|5|2
+tet|deepseek-llm-7b-chat|locus_hs|5|2.5
+tet|deepseek-llm-7b-chat|locus_s|5|1.5
+tet|Llama-3.1-8B-Instruct|baseline||0
+tet|Llama-3.1-8B-Instruct|dom||2
+tet|Llama-3.1-8B-Instruct|iti||10
+tet|Llama-3.1-8B-Instruct|smh||10
+tet|Llama-3.1-8B-Instruct|locus_h||2.5
+tet|Llama-3.1-8B-Instruct|locus|5|2
+tet|Llama-3.1-8B-Instruct|locus_hs|5|3
+tet|Llama-3.1-8B-Instruct|locus_s|5|2.5

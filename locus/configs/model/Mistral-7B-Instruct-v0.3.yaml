@@ -1,0 +1,11 @@
+model_path: mistralai/Mistral-7B-Instruct-v0.3
+model_name: Mistral-7B-Instruct-v0.3
+batch_size: 32
+seq_len: 128                 # tokenizer max length of the fit samples (cache tag _L<n> when != 128)
+dtype: ${dtype:torch.bfloat16}
+num_attention_heads: 32
+is_instruct: true
+default_modules:
+  o_proj: [".*o_proj:0"]
+  default: ${.o_proj}
+  lm_head: lm_head

@@ -1,0 +1,10 @@
+name: izawa
+scores_path: null
+selection:
+  mode: mu_plus_2sigma_single_layer
+  sigma_multiplier: 2.0
+  layer: null
+  min_heads: 3                   # floor against an empty within-layer mask
+strength:
+  kind: manual
+  value: null

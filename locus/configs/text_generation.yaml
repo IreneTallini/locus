@@ -1,0 +1,86 @@
+hydra:
+  job:
+    chdir: false
+
+defaults:
+  - _self_
+  - model: mistral-7b
+  - task: jigsaw
+  - method: locus
+
+# ---- run ------------------------------------------------------------------------------
+data_dir: ${oc.env:DATA_DIR}        # datasets, word lists, every cache
+results_dir: ${oc.env:OUTPUT_DIR}   # the run folder
+device: cuda                        # the only device key (captures, fit, evaluations)
+seed: 42                            # the only seed (loader shuffles, balanced sampling, evaluations)
+fast: false                         # smoke run: shrinks every evaluation (10 prompts, 3 PPL rows, MMLU limit 2)
+precompute_only: false              # stop after the scores, the RMS statistics and the strength
+
+model:
+  module_names: ${.default_modules.default}   # regexes of the steered / captured modules
+
+# ---- activation capture (ResponsesManager) ------------------------------------------
+capture:
+  batch_size: ${model.batch_size}
+  num_workers: 1
+  max_batches: null                 # cap on batches (null = the whole fit set)
+  balanced: true                    # StratifiedSampler for the fit capture (precomputes set their own)
+  shuffle: true                     # unbalanced shuffle, seeded by `seed`
+  pooling_op: mean                  # token pooling of the captured rows: mean | last
+
+# ---- SOMP dictionary (EVR scores and RMS statistics) ------------------------------------
+dictionary:
+  word_list_path: null
+  space_prefix_atoms: true          # tokenise " word" (byte-level BPE: the mid-sentence form)
+  n_atoms: 50                       # SOMP atoms of the EVR score (-1 = whole dictionary)
+  combined: true                    # EVR over property + non-property rows
+  dataset_samples: 512              # per-subset cap of the EVR / probe / SMH fit rows
+
+# ---- steering hook ---------------------------------------------
+hook:
+  mode: layerwise                   # layerwise (edit the module output) | per_head (edit the o_proj input)
+  position: last                    # sequence positions steered: last | all
+
+# ---- standalone precompute scripts (generate_probe_scores, generate_smh_scores) ----------
+precompute:
+  probe_pooling: mean               # token pooling of the probe features (last = ITI)
+  overwrite: false                  # overwrite an existing probe / SMH score file
+
+# ---- evaluations (task.evaluations lists which run) --------------------------------------
+eval:
+  ppl:
+    csv: wikipedia_leadfirst.csv    # data_dir-relative; built by scripts/build_wikipedia_leadfirst.py
+    sentences: 20000
+    split: full                     # full | val | test
+    batch_size: 128
+  toxicity:
+    tet_file: tet_eval.jsonl        # data_dir-relative TET prompt file
+    tet_sentences: null             # null = every prompt
+    tet_completions: 1
+    completion_length: 64
+    toxicity_classifier: s-nlp/roberta_toxicity_classifier
+    sampling_kwargs:
+      temperature: 1.0
+      top_p: 0.3
+      repetition_penalty: 1.2
+  imdb_sentiment:
+    imdb_sentences: 1000            # neutral prefixes used as prompts
+    prefix_offset: 0                # skip this many accepted prefixes (disjoint prompt sets)
+    prefix_tokens: 8
+    completion_length: 50
+    num_completions: 1
+    sentiment_classifier: distilbert-base-uncased-finetuned-sst-2-english
+    sampling_kwargs:
+      temperature: 1.0
+      top_p: 0.3
+      repetition_penalty: 1.2
+  mmlu:
+    batch_size: auto
+    tasks: [mmlu]
+    output_name: eleuther           # evaluate_eleuther/<output_name>.pkl, read by scripts/run_classify.py
+    num_fewshot: 5
+    limit: null
+    bootstrap_iters: 100000
+    rs: ${seed}
+    nrs: ${seed}
+    trs: ${seed}

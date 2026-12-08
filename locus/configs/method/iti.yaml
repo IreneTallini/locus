@@ -1,0 +1,8 @@
+name: iti
+scores_path: null
+selection:
+  mode: topk
+  k: null                        # required: validate_method asserts a positive int
+strength:
+  kind: manual
+  value: null
